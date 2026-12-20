@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcf9f9">
+  <meta name="description" content="뱅드림 성우를 얼마나 알고 있는지 다섯 단계로 기록하는 팬메이드 사이트">
+  <title>뱅드림 성우 경험치</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="./" class="wordmark"><span aria-hidden="true">✦</span> 성우 경험치 <small>BanG Dream! edition</small></a>
+    <span class="header-note">나만의 기록</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow">A LITTLE RECORD OF YOUR FAVORITES</p>
+        <h1 id="page-title">당신은 이 성우를<br><em>얼마나 알고 있나요?</em></h1>
+        <p class="lead">뱅드림과 함께 만난 성우들을 떠올려 보세요.<br>이름을 들어본 순간부터 팬미팅의 추억까지.</p>
+      </div>
+      <div class="intro-art" aria-hidden="true"><span>✧</span><div>MEET<br>THE<br>VOICES<small>YOUR PERSONAL ARCHIVE</small></div></div>
+    </section>
+
+    <section class="dashboard" aria-label="내 경험치 현황">
+      <div class="dashboard-heading"><div><p class="section-kicker">MY EXPERIENCE</p><h2>나의 성우 경험치</h2></div><span class="autosave">이 기기에 자동 저장</span></div>
+      <div class="dashboard-main">
+        <div class="score-box"><span>총 경험치</span><div><strong id="total-score">0</strong><span id="score-max"> / 0점</span></div><p id="known-count">알고 있는 성우 0명</p></div>
+        <div class="level-counts" id="level-counts" aria-label="단계별 성우 수"></div>
+      </div>
+      <p class="guidance">각 성우마다 해당하는 항목 중 <strong>가장 높은 단계 하나</strong>를 선택하세요. SNS 팔로우 여부 등은 자동으로 확인하지 않습니다.</p>
+      <div class="dashboard-actions"><button id="share" class="button primary" type="button">결과 링크 복사</button><button id="reset" class="button text-button" type="button">기록 초기화</button><span id="message" role="status" aria-live="polite"></span></div>
+    </section>
+
+    <section class="levels" aria-labelledby="levels-title">
+      <div class="section-heading"><div><p class="section-kicker">HOW IT WORKS</p><h2 id="levels-title">나의 경험, 다섯 단계</h2></div><p>선택한 단계에 따라 카드 색이 달라져요.</p></div>
+      <div class="level-guide" id="level-guide"></div>
+    </section>
+
+    <section class="cast-section" aria-labelledby="cast-title">
+      <div class="section-heading cast-heading"><div><p class="section-kicker">VOICE ACTRESS ARCHIVE</p><h2 id="cast-title">성우별로 기록하기</h2></div><p id="visible-count"></p></div>
+      <div class="toolbar"><label class="search-label"><span class="sr-only">성우, 캐릭터, 밴드 검색</span><input id="search" type="search" autocomplete="off" placeholder="성우·캐릭터·밴드 검색"></label><label class="filter-label"><span class="sr-only">밴드 선택</span><select id="band-filter"><option value="all">모든 밴드</option></select></label></div>
+      <div id="band-nav" class="band-nav" aria-label="밴드 바로가기"></div>
+      <div id="cast-list"></div>
+      <p id="no-results" class="no-results" hidden>검색 결과가 없어요. 다른 이름으로 찾아보세요.</p>
+    </section>
+  </main>
+  <footer><p>뱅드림 성우 경험치 · 비공식 팬 프로젝트</p><p>2026년 12월 20일 기준 공식 사이트에 캐스트가 명시된 밴드 멤버를 수록했습니다. 과거 교체 캐스트와 비공개 캐스트는 제외됩니다.</p><p>캐릭터·캐스트 정보: <a href="https://bang-dream.com/artist/" target="_blank" rel="noopener noreferrer">BanG Dream! 공식 아티스트 목록</a> · 개념: <a href="https://debugger-net.github.io/keikenchi-kor/" target="_blank" rel="noopener noreferrer">경현치</a></p><p>성우 사진: <a href="https://bang-dream.com/artist/" target="_blank" rel="noopener noreferrer">BanG Dream! 공식 아티스트 페이지</a> (일부 성우는 이름 아이콘으로 표시)</p></footer>
+  <script src="data.js"></script><script src="app.js" defer></script>
+</body>
+</html>
