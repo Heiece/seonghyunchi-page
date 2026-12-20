@@ -9,13 +9,14 @@ const LEVELS = [
   { label: '팬미팅을 감', short: '팬미팅', color: 'var(--l5)' },
 ];
 const STORAGE_KEY = 'bangdream-voice-experience-v1';
-const SHARE_VERSION = '1';
+const SHARE_VERSION = '2';
 const $ = id => document.getElementById(id);
 const normalize = text => String(text).normalize('NFKC').toLowerCase().replace(/\s+/g, '');
-const voices = window.BAND_DATA.flatMap(band => band.members.map((member, index) => ({
-  id: `${band.id}:${index}`, bandId: band.id, bandName: band.name,
+const roles = window.BAND_DATA.flatMap(band => band.members.map((member, index) => ({
+  id: member[4] || `${band.id}:${index}`, alias: member[5] || '', bandId: band.id, bandName: band.name,
   name: member[0], japanese: member[1], role: member[2], roleJapanese: member[3],
 })));
+const voices = roles.filter((role, i) => roles.findIndex(other => other.id === role.id) === i);
 const voiceIds = new Set(voices.map(voice => voice.id));
 let scores = {};
 
@@ -35,7 +36,9 @@ function readShared() {
   try {
     const url = new URL(location.href);
     const encoded = url.searchParams.get('r');
-    if (url.searchParams.get('v') !== SHARE_VERSION || !encoded || encoded.length !== voices.length || !/^[0-5]+$/.test(encoded)) return null;
+    const version = url.searchParams.get('v');
+    const expected = version === '1' ? 55 : version === SHARE_VERSION ? voices.length : 0;
+    if (!encoded || encoded.length !== expected || !/^[0-5]+$/.test(encoded)) return null;
     return Object.fromEntries(voices.flatMap((voice, index) => Number(encoded[index]) ? [[voice.id, Number(encoded[index])]] : []));
   } catch { return null; }
 }
@@ -123,7 +126,11 @@ function setScore(voice, value, card, select) {
   card.style.setProperty('--level-color', LEVELS[value].color);
   select.style.setProperty('--level-color', LEVELS[value].color);
   updateStats();
-  const bandVoices = voices.filter(item => item.bandId === voice.bandId);
+  if (roles.some(item => item !== voice && item.id === voice.id)) {
+    render();
+    return;
+  }
+  const bandVoices = roles.filter(item => item.bandId === voice.bandId);
   const count = bandVoices.filter(item => scores[item.id] > 0).length;
   const display = document.getElementById(`known-${voice.bandId}`);
   if (display) display.textContent = `${count} / ${bandVoices.length}명 기록`;
@@ -182,13 +189,22 @@ function render() {
   const selected = $('band-filter').value;
   $('cast-list').replaceChildren();
   $('band-nav').replaceChildren();
-  let visible = 0;
+  const visible = new Set();
+  let previousSeries;
   window.BAND_DATA.forEach(band => {
-    if (selected !== 'all' && selected !== band.id) return;
-    const group = voices.filter(voice => voice.bandId === band.id &&
-      normalize([voice.name, voice.japanese, voice.role, voice.roleJapanese, band.name, band.label].join(' ')).includes(query));
+    const series = band.series || '뱅드림';
+    if (selected !== 'all' && selected !== band.id && selected !== series) return;
+    const group = roles.filter(voice => voice.bandId === band.id &&
+      normalize([voice.name, voice.japanese, voice.role, voice.roleJapanese, band.name, band.label, band.aliases, voice.alias, series, series === '뱅드림' ? 'bang dream' : 'love live ラブライブ'].join(' ')).includes(query));
     if (!group.length) return;
-    visible += group.length;
+    group.forEach(voice => visible.add(voice.id));
+    if (series !== previousSeries) {
+      const heading = document.createElement('h2');
+      heading.className = 'series-heading';
+      heading.textContent = series;
+      $('cast-list').append(heading);
+      previousSeries = series;
+    }
     const link = document.createElement('a');
     link.href = `#band-${band.id}`;
     link.textContent = band.name;
@@ -208,7 +224,7 @@ function render() {
     title.append(translated);
     const count = document.createElement('span');
     count.id = `known-${band.id}`;
-    const bandVoices = voices.filter(voice => voice.bandId === band.id);
+    const bandVoices = roles.filter(voice => voice.bandId === band.id);
     count.textContent = `${bandVoices.filter(voice => scores[voice.id] > 0).length} / ${bandVoices.length}명 기록`;
     heading.append(mark, title, count);
     const grid = document.createElement('div');
@@ -217,8 +233,8 @@ function render() {
     section.append(heading, grid);
     $('cast-list').append(section);
   });
-  $('visible-count').textContent = `${visible}명 표시 중`;
-  $('no-results').hidden = visible !== 0;
+  $('visible-count').textContent = `${visible.size}명 표시 중`;
+  $('no-results').hidden = visible.size !== 0;
 }
 
 if (!voices.length || voices.length !== voiceIds.size) throw new Error('Invalid or duplicate cast IDs');

@@ -9,3 +9,8 @@
 .voice-portrait img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .voice-portrait [hidden]{display:none}
 @media(max-width:760px){.voice-role,.voice-card h4,.voice-jp{padding-right:44px}.voice-portrait{width:40px;height:40px;top:11px;right:9px}}
+
+.series-heading{margin:32px 0 20px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:1.25rem;color:var(--accent)}
+.band-heading>span:last-child{flex-shrink:0}
+.band-heading h3 small{display:inline-block}
+@media(max-width:760px){.band-heading h3 small{display:block;margin:2px 0 0}.band-heading{gap:8px}}
